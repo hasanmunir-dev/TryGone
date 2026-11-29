@@ -1,5 +1,5 @@
 import { insights } from "@/data/insights";
-import type { Insight } from "@/types/content";
+import type { Article, Insight } from "@/types/content";
 
 export const insightCategories = [
   "Artificial Intelligence",
@@ -26,16 +26,16 @@ export async function getInsight(slug: string): Promise<Insight | undefined> {
   return insights.find((insight) => insight.slug === slug);
 }
 
-export function wordCount(insight: Insight) {
+export function wordCount(article: Article) {
   return [
-    ...insight.intro,
-    ...insight.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.points ?? []), ...(section.closing ?? [])]),
-    ...insight.takeaways,
+    ...article.intro,
+    ...article.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.points ?? []), ...(section.closing ?? [])]),
+    ...article.takeaways,
   ]
     .join(" ")
     .split(/\s+/).length;
 }
 
-export const readingMinutes = (insight: Insight) => Math.max(1, Math.ceil(wordCount(insight) / 220));
+export const readingMinutes = (article: Article) => Math.max(1, Math.ceil(wordCount(article) / 220));
 
 export const formatDate = (iso: string) => new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(Date.parse(iso));

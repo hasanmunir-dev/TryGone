@@ -38,7 +38,7 @@ export const heroSlides = [
     description:
       "From concept to deployment, we turn complex business requirements into reliable, scalable software.",
     image: photos.heroCode,
-    primary: { label: "Our Work", href: "/solutions" },
+    primary: { label: "Our Solutions", href: "/solutions" },
     secondary: { label: "Discuss Your Project", href: "/contact?service=custom-software-development" },
   },
 ];

@@ -28,7 +28,7 @@ export const pageKeywords = {
   ],
   about: ["about TryGone", "engineering culture", "technology talent", "software delivery approach"],
   services: ["IT services", "software development services", "technology consulting", "security operations center", "test automation"],
-  solutions: ["software solutions", "case studies", "healthcare software", "fintech software", "enterprise software", "AI automation"],
+  solutions: ["software solutions", "healthcare software", "fintech software", "enterprise software", "AI automation"],
   industries: [
     "healthcare technology",
     "fintech development",

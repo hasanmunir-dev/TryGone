@@ -13,7 +13,7 @@ export const siteConfig = {
   email: "info@trygone.com",
   location: "Remote-first organization",
   /** Bump when page content changes; used for sitemap `lastModified`. */
-  contentUpdated: "2026-11-28",
+  contentUpdated: "2026-11-29",
   talentUrl: "https://talent.trygone.com/",
   /** Add a profile only once it exists and is confirmed. */
   socials: [

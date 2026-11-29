@@ -21,7 +21,7 @@ export default function TermsPage() {
           heading: "Information on this site",
           body: [
             "The content here describes our capabilities in general terms. It is not an offer, a quotation or professional advice for your particular situation.",
-            "Items labelled “Solution Showcase” are illustrations of our approach and are not representations of completed client work.",
+            "Solution articles describe how we design and build kinds of systems. They are not accounts of particular client projects, and outside figures are attributed to the sources listed.",
             "Insights articles are general guidance. Check that any advice suits your circumstances before acting on it.",
           ],
         },

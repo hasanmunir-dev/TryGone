@@ -3,27 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "cn";
 
 import { SolutionVisual } from "@/components/solutions/solution-visual";
-import { getService } from "@/data/services";
-import { solutionKindLabel } from "@/data/solutions";
 import type { Solution } from "@/types/content";
-
-export function KindBadge({ kind, className }: { kind: Solution["kind"]; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-block rounded-full px-3 py-1 text-xs font-medium tracking-wide",
-        kind === "product" ? "bg-clay-soft text-clay-deep" : "bg-sage-soft text-forest-deep",
-        className,
-      )}
-    >
-      {solutionKindLabel[kind]}
-    </span>
-  );
-}
 
 export function SolutionCard({ solution, tone = "light" }: { solution: Solution; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
-  const tags = solution.technologies?.slice(0, 4) ?? solution.services.map((slug) => getService(slug)!.shortName);
 
   return (
     <article
@@ -41,7 +24,6 @@ export function SolutionCard({ solution, tone = "light" }: { solution: Solution;
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <KindBadge kind={solution.kind} />
           <span className={cn("eyebrow", dark ? "text-white/55" : "text-muted-foreground")}>{solution.category}</span>
         </div>
         <h3 className={`mt-4 text-title ${dark ? "text-white" : "text-ink"}`}>
@@ -51,8 +33,8 @@ export function SolutionCard({ solution, tone = "light" }: { solution: Solution;
           </Link>
         </h3>
         <p className={cn("mt-3", dark ? "text-white/70" : "text-muted-foreground")}>{solution.summary}</p>
-        <ul aria-label={solution.technologies ? "Technologies" : "Capabilities"} className="mt-5 flex flex-wrap gap-2">
-          {tags.map((tag) => (
+        <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
+          {solution.technologies.slice(0, 4).map((tag) => (
             <li key={tag} className={cn("rounded-full border px-3 py-1 text-xs", dark ? "border-white/20 text-white/75" : "border-line text-muted-foreground")}>
               {tag}
             </li>

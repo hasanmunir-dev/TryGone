@@ -4,7 +4,7 @@ import { ContactCta } from "@/components/shared/contact-cta";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { KindBadge, SolutionCard } from "@/components/solutions/solution-card";
+import { SolutionCard } from "@/components/solutions/solution-card";
 import { SolutionVisual } from "@/components/solutions/solution-visual";
 import { ButtonLink } from "@/components/ui/button-link";
 import { pageKeywords } from "@/config/seo";
@@ -16,66 +16,48 @@ import { itemListJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "Solutions",
   description:
-    "TryGone's own product work, plus solution showcases illustrating how we approach healthcare, enterprise, fintech, platform, AI and cloud problems.",
+    "How TryGone designs and builds healthcare, booking, AI assistant, real-time communication, payment, automation and cloud delivery systems.",
   path: "/solutions",
   keywords: pageKeywords.solutions,
 });
 
 export default function SolutionsPage() {
-  const products = solutions.filter((s) => s.kind === "product");
-  const showcases = solutions.filter((s) => s.kind === "showcase");
+  const [featured, ...rest] = solutions;
 
   return (
     <>
       <JsonLd data={itemListJsonLd("TryGone solutions", solutions.map((solution) => ({ name: solution.title, path: `/solutions/${solution.slug}` })))} />
       <PageHero
         trail={[{ name: "Solutions", path: "/solutions" }]}
-        title="Proven Solutions. Real-World Impact."
+        title="Practical Solutions. Real Business Problems."
         intro="Explore how thoughtful engineering and emerging technologies can solve complex problems, improve operations, and create better digital experiences."
         image={photos.circuitTraces}
       />
 
-      <section aria-label="Our work" className="section-y">
+      <section aria-label="All solutions" className="section-y">
         <div className="container-page">
-          <SectionHeading eyebrow="Our work" title="Built by TryGone." description="Work we can point to and you can try." />
-          {/* Real work gets a full-width feature each. */}
-          <ul className="mt-12 space-y-6">
-            {products.map((solution) => (
-              <li key={solution.slug} className="grid overflow-hidden rounded-xl border border-line bg-paper lg:grid-cols-12">
-                <SolutionVisual solution={solution} sizes="(min-width: 1024px) 55vw, 100vw" className="self-center lg:col-span-7" />
-                <div className="flex flex-col items-start justify-center p-7 md:p-10 lg:col-span-5">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <KindBadge kind={solution.kind} />
-                    <span className="eyebrow text-muted-foreground">{solution.category}</span>
-                  </div>
-                  <h3 className="mt-5 text-title">{solution.title}</h3>
-                  <p className="mt-4 text-muted-foreground">{solution.summary}</p>
-                  <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
-                    {solution.technologies?.map((technology) => (
-                      <li key={technology} className="rounded-full border border-line px-3 py-1 text-xs text-muted-foreground">
-                        {technology}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-8">
-                    <ButtonLink href={`/solutions/${solution.slug}`}>View details</ButtonLink>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section aria-label="Solution showcases" className="section-y border-t border-line bg-offwhite">
-        <div className="container-page">
-          <SectionHeading
-            eyebrow="Solution showcases"
-            title="How we would approach it."
-            description="These illustrate our engineering thinking for common problems. They are not client projects and carry no claimed results."
-          />
-          <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {showcases.map((solution) => (
+          <SectionHeading eyebrow="What we build" title="Systems we design and engineer." description="Each article covers the problem, the design decisions, the risks and how to measure the result." />
+          {/* The first entry gets a full-width feature. */}
+          <article className="mt-12 grid overflow-hidden rounded-xl border border-line bg-paper lg:grid-cols-12">
+            <SolutionVisual solution={featured} sizes="(min-width: 1024px) 55vw, 100vw" className="lg:col-span-7 lg:aspect-auto lg:min-h-96" />
+            <div className="flex flex-col items-start justify-center p-7 md:p-10 lg:col-span-5">
+              <span className="eyebrow text-muted-foreground">{featured.category}</span>
+              <h3 className="mt-5 text-title">{featured.title}</h3>
+              <p className="mt-4 text-muted-foreground">{featured.summary}</p>
+              <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
+                {featured.technologies.map((technology) => (
+                  <li key={technology} className="rounded-full border border-line px-3 py-1 text-xs text-muted-foreground">
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <ButtonLink href={`/solutions/${featured.slug}`}>Read the article</ButtonLink>
+              </div>
+            </div>
+          </article>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {rest.map((solution) => (
               <li key={solution.slug} className="reveal">
                 <SolutionCard solution={solution} />
               </li>

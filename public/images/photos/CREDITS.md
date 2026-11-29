@@ -27,3 +27,15 @@ TryGone's. Replace with TryGone's own photography when it is available.
 | workshop-discussion.jpg   | 1515187029135-18ee286d815b  |
 | study-group.jpg           | 1522202176988-66273c2fd55f  |
 | sticky-notes-session.jpg  | 1552664730-d307ca884978     |
+
+## Solution photographs (`../solutions`)
+
+| File                                  | Unsplash photo id           |
+| ------------------------------------- | --------------------------- |
+| healthcare-management-platform.jpg    | 1666214280557-f1b5022eb634  |
+| booking-management-system.jpg         | 1497366811353-6870744d04b2  |
+| ai-digital-assistant.jpg              | 1486312338219-ce68d2c6f44d  |
+| real-time-communication-platform.jpg  | 1588196749597-9ff075ee6b5b  |
+| payments-subscriptions.jpg            | 1563013544-824ae1b704d3     |
+| intelligent-business-automation.jpg   | 1554224155-6726b3ff858f     |
+| cloud-delivery-foundation.jpg         | 1573164713988-8665fc963095  |

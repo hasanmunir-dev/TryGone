@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...services.map((service) => entry(`/services/${service.slug}`, 0.8, "monthly", [service.image.src])),
     entry("/solutions", 0.8, "monthly"),
     ...solutions.map((solution) =>
-      entry(`/solutions/${solution.slug}`, solution.kind === "product" ? 0.7 : 0.5, "monthly", solution.visual.type === "image" ? [solution.visual.image.src] : undefined),
+      entry(`/solutions/${solution.slug}`, 0.7, "monthly", [solution.image.src]),
     ),
     entry("/industries", 0.7, "monthly"),
     entry("/about", 0.7, "monthly"),

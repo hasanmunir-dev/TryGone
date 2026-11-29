@@ -58,37 +58,29 @@ export type SolutionCategory =
   | "AI & Automation"
   | "Cloud & Infrastructure";
 
-export type SolutionVisualKind =
-  | "care"
-  | "booking"
-  | "assistant"
-  | "realtime"
-  | "billing"
-  | "automation"
-  | "pipeline";
+export interface Article {
+  intro: string[];
+  /** `closing` paragraphs follow the bullet points. */
+  sections: { heading: string; paragraphs: string[]; points?: string[]; closing?: string[] }[];
+  takeaways: string[];
+}
 
-export interface Solution {
+export interface Solution extends Article {
   slug: string;
-  /**
-   * "product" is verified TryGone work. "showcase" illustrates how we would
-   * engineer a class of problem and is never presented as a client project.
-   */
-  kind: "product" | "showcase";
   category: SolutionCategory;
   title: string;
   summary: string;
-  problem: string;
-  approach: string[];
-  solution: { title: string; description: string }[];
+  image: ImageAsset;
+  capabilities: { title: string; description: string }[];
+  /** Technologies typically used for this kind of system. */
+  technologies: string[];
   /** Service slugs involved. */
   services: string[];
-  /** Verified technologies only (products). Leave empty for showcases. */
-  technologies?: string[];
-  visual: { type: "illustration"; kind: SolutionVisualKind } | { type: "image"; image: ImageAsset };
-  externalUrl?: string;
+  /** References for outside figures and standards quoted in the article. */
+  sources: { label: string; href: string }[];
 }
 
-export interface Insight {
+export interface Insight extends Article {
   slug: string;
   title: string;
   excerpt: string;
@@ -96,10 +88,6 @@ export interface Insight {
   image: ImageAsset;
   /** ISO date. */
   publishedAt: string;
-  intro: string[];
-  /** `closing` paragraphs follow the bullet points. */
-  sections: { heading: string; paragraphs: string[]; points?: string[]; closing?: string[] }[];
-  takeaways: string[];
   /** Service slugs the article relates to. */
   services: string[];
   /** Optional call to action at the end of the article. */
