@@ -27,9 +27,9 @@ export function Introduction() {
               <Image src={photos.developers.src} alt={photos.developers.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="reveal-image object-cover" />
             </div>
             {/* Tile stack drawn from the TryGone mark, overlapping the photograph. */}
-            <div className="absolute -bottom-8 left-4 flex gap-px overflow-hidden rounded-xl shadow-xl sm:left-8">
+            <div className="absolute -bottom-8 left-4 right-4 flex overflow-hidden rounded-xl shadow-xl sm:right-auto sm:left-8">
               {disciplines.map((item) => (
-                <span key={item.name} className={`px-3 py-4 text-sm font-medium sm:px-6 sm:py-5 sm:text-base ${item.tone}`}>
+                <span key={item.name} className={`flex flex-1 items-center justify-center px-2 py-4 text-center text-sm font-medium whitespace-nowrap sm:flex-none sm:px-6 sm:py-5 sm:text-base ${item.tone}`}>
                   {item.name}
                 </span>
               ))}

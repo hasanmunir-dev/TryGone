@@ -125,7 +125,7 @@
   --text-lede: clamp(1.125rem, 1.6vw, 1.3125rem);
   --text-lede--line-height: 1.6;
   --text-hero: clamp(2.5rem, 6.4vw, 5.75rem);
-  --text-hero--line-height: 1.01;
+  --text-hero--line-height: 1.1;
   --text-hero--letter-spacing: -0.022em;
 }
 
@@ -152,8 +152,9 @@
     @apply text-pretty;
   }
   ::selection {
-    background: var(--tg-sage-soft);
-    color: var(--tg-forest-deep);
+    /* Translucent so a tight-leading heading's selection box never hides the descenders of the line above. */
+    background: color-mix(in srgb, var(--tg-sage-soft) 55%, transparent);
+    color: inherit;
   }
   :focus-visible {
     outline: 2px solid var(--tg-forest);
